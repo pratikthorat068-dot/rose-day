@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KIDI ❤️ Pratik</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1a001a, #33001a, #ff004c);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Neon Logo */
+.logo {
+  font-size:3rem;
+  font-weight:bold;
+  margin-top:20px;
+  color:#ff66cc;
+  text-shadow:0 0 10px #ff00ff, 0 0 20px #ff3399;
+}
+
+/* Glass Card */
+.card {
+  width:320px;
+  margin:60px auto;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 0 25px rgba(255,0,100,0.6);
+}
+
+.card img {
+  width:100%;
+  border-radius:15px;
+  display:block;
+  margin: 0 auto;
+}
+
+/* Typewriter Text */
+#text {
+  font-size:1.2rem;
+  margin-top:15px;
+}
+
+/* Button */
+button {
+  padding:12px 30px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  font-weight:bold;
+  background:#ff0066;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 10px #ff0066;
+}
+button:hover {
+  background:white;
+  color:#ff0066;
+}
+
+/* Falling Hearts & Roses */
+.fall {
+  position:absolute;
+  top:-50px;
+  font-size:24px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* Gift Modal */
+#gift {
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.8);
+  backdrop-filter:blur(5px);
+}
+#giftBox {
+  background:white;
+  color:black;
+  width:300px;
+  padding:20px;
+  border-radius:15px;
+  margin:150px auto;
+  font-size:1.2rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgm" loop>
+  <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Sergey_Cheremisinov/December/Sergey_Cheremisinov_-_06_-_Perfect_Sunrise.mp3">
+</audio>
+
+<div class="logo">KIDI ❤️ Pratik</div>
+
+<div class="card">
+  <!-- Replace this image link with her photo -->
+  <img src="https://drive.google.com/uc?export=view&id=1lz2a_BjKkazvXYLyFOVXXXGZO9eFh542" alt="KIDI">
+
+  <p id="text"></p>
+  <button onclick="openGift()">🎁 Open Your Rose Day Gift</button>
+</div>
+
+<!-- Gift Popup -->
+<div id="gift">
+  <div id="giftBox">
+    🌹 KIDI, you are my forever rose.<br><br>
+    Will you be my Valentine and my future? 💍❤️<br><br>
+    — Pratik
+    <br><br>
+    <button onclick="closeGift()">Close</button>
+  </div>
+</div>
+
+<script>
+// Typewriter Message
+let message = "Dear KIDI 💗 You are the most beautiful rose in my life. Every moment with you feels magical. This digital rose is just for you. — Yours always, Pratik";
+let i=0;
+function typeWriter(){
+  if(i<message.length){
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter,50);
+  }
+}
+typeWriter();
+
+// Falling Hearts & Roses
+for(let i=0;i<50;i++){
+  let e=document.createElement("div");
+  e.className="fall";
+  e.innerHTML=Math.random()>0.5?"❤️":"🌹";
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=5+Math.random()*6+"s";
+  document.body.appendChild(e);
+}
+
+// Gift
+function openGift(){
+  document.getElementById("gift").style.display="block";
+}
+function closeGift(){
+  document.getElementById("gift").style.display="none";
+}
+
+// Auto Play Music After Click
+document.body.onclick = () => {
+  document.getElementById("bgm").play();
+};
+</script>
+
+</body>
+</html>
